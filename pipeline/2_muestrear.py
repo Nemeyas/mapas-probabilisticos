@@ -103,6 +103,9 @@ def main():
             for i in range(modelo.n_ranuras)]
     print(f"Tamano efectivo de muestra, minimo: {min(neff):.0f} de {len(todas)}")
 
+    # La carpeta salida puede no existir (por ejemplo, si se renombro para
+    # comparar contra una corrida anterior).
+    (RAIZ / "salida").mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         RAIZ / "salida" / "muestras.npz",
         muestras=todas.astype(np.float32),

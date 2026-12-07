@@ -190,3 +190,25 @@ sistemas no se conserva.
 
 Las cifras de la columna derecha son las que figuran en el informe y las que
 reproduce el código de este repositorio.
+
+## Reproducibilidad entre equipos (6 de diciembre de 2026)
+
+**Corrección.** `pipeline/2_muestrear.py` fallaba con `FileNotFoundError` si la
+carpeta `salida` no existía, que es lo que pasa al renombrarla para comparar
+contra una corrida anterior. Se agregó una línea que la crea si falta, justo
+antes de guardar `muestras.npz`. No cambia ningún cálculo.
+
+**Prueba.** Con la misma `config.json` y los mismos JSON de `5 Sistema base`,
+el pipeline completo se ejecutó en dos equipos además del original
+(`laptop-1bul2ri3`, Windows, Python 3.11.9, numpy 2.4.6):
+
+| Equipo | Sistema y versiones | Resultado |
+|---|---|---|
+| `desktop-aedf26n` | Windows 10, procesador AMD, Python 3.11.9, numpy 2.4.6 | Idéntico bit a bit: mismo SHA-256 de `salida/resultados.json` (`f68e7d01…e010`) y las mismas 80.000 muestras |
+| Linux | Intel Xeon, Python 3.13.18, numpy 2.5.3 y 2.4.6 | Las mismas 80.000 muestras y los 147 valores de `resultados.json` idénticos. El hash difiere solo por el salto de línea (CRLF frente a LF). Dos valores internos del diagnóstico difieren después del decimotercer dígito |
+
+En los tres equipos solo cambia el tiempo de ejecución (29,9 s y 37,0 s en
+los dos Windows). **El resultado del prototipo no depende de la máquina**, a
+diferencia del sistema base, cuyo CSR varía hasta 16,67 puntos entre equipos
+porque su solver corta a los 120 segundos. El registro de la corrida del
+segundo Windows está en `prueba_pc2_log.txt`.

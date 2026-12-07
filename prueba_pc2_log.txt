@@ -1,0 +1,234 @@
+Prueba de reproducibilidad - PC 2 
+Equipo: DESKTOP-AEDF26N 
+Fecha: 06-12-2026 21:51:23,03 
+----- python del sistema ----- 
+C:\Users\Nemeyas\AppData\Local\Programs\Python\Python311\python.exe
+C:\Users\Nemeyas\AppData\Local\Microsoft\WindowsApps\python.exe
+Python 3.11.9
+salida_pc1 ya existia, no se renombro salida 
+.venv_pc1 ya existia, no se renombro .venv 
+===== CORRER.bat ===== 
+ Creando el entorno de Python...
+ [1/5] Verificando dependencias...
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+ [2/5] Pruebas del modelo...
+  ok    test_camino_rapido_coincide_con_la_definicion
+  ok    test_compatibilidad_nunca_sale_del_rango
+  ok    test_cono_maximo_en_la_direccion_pedida
+  ok    test_desplazamiento_nulo_no_satisface_ninguna_direccion
+  ok    test_distancia_a_curva_usa_el_segmento_no_el_extremo
+  ok    test_distancia_a_region_es_cero_adentro
+  ok    test_distancia_es_monotona_decreciente
+  ok    test_distancia_vale_un_medio_en_d0
+  ok    test_epsilon_rescata_la_bimodalidad
+  ok    test_fraccion_satisfecha_esta_entre_cero_y_uno
+  ok    test_log_densidad_por_bloques_suma_el_total
+  ok    test_modelo_descarta_relaciones_fuera_del_subgrafo
+  ok    test_predicado_del_modelo_usa_sus_propios_umbrales
+  ok    test_predicado_duro_se_comporta_segun_lo_declarado
+  ok    test_region_creible_cuenta_la_masa_que_se_escapa
+  ok    test_robustecer_pone_piso_sin_tocar_el_techo
+  ok    test_se_colapsan_las_relaciones_reciprocas
+  ok    test_segmentos_que_se_cruzan_estan_a_distancia_cero
+  ok    test_sin_epsilon_gana_el_punto_medio
+  ok    test_sin_tipado_el_modelo_se_comporta_igual_que_antes
+  ok    test_suavidad_cero_recupera_la_restriccion_dura
+  ok    test_una_curva_ocupa_dos_posiciones
+
+Todas las pruebas pasaron.
+ [3/5] Preparando el subgrafo...
+Entrada    : map_relations_j_r_r_tolkien_la_comunidad_del_anillo_i_todo.json
+             66 lugares, 104 relaciones
+Referencia : TierraMedia_GrafoOficial.json  (33 lugares con posicion)
+Subgrafo   : modo automatico, 12 lugares
+             12 lugares, 23 relaciones
+             por tipo: {'CERCA_DE': 8, 'ESTE_DE': 4, 'CONECTA': 9, 'NORTE_DE': 1, 'OESTE_DE': 1}
+             con posicion oficial: 5 de 12  -> Bree, Comarca, Fornost, Hobbiton, Rivendel
+
+Relaciones del subgrafo:
+  Eriador           CERCA_DE   Bosque Negro
+  Bree              ESTE_DE    Comarca
+  Fornost           CONECTA    Comarca
+  Bree              CONECTA    Comarca
+  Fornost           CONECTA    Norburgo
+  Norburgo          NORTE_DE   Comarca
+  Bols├│n Cerrado    CERCA_DE   Comarca
+  Rivendel          CERCA_DE   Comarca
+  Eriador           CONECTA    Comarca
+  Bree              CONECTA    Rivendel
+  Bols├│n Cerrado    CERCA_DE   Hobbiton
+  Delagua           CERCA_DE   Hobbiton
+  Hobbiton          CONECTA    Comarca
+  Bols├│n Cerrado    CONECTA    Hobbiton
+  El Drag├│n Verde   CERCA_DE   Delagua
+  El Drag├│n Verde   CONECTA    Comarca
+  Delagua           CONECTA    Comarca
+  Bosque Negro      ESTE_DE    Comarca
+  Hobbiton          CERCA_DE   Comarca
+  Los Gamos         ESTE_DE    Comarca
+  Rivendel          ESTE_DE    Comarca
+  Bosque Negro      OESTE_DE   Rivendel
+  Comarca           CERCA_DE   Bree
+
+Ancla: Comarca (lugar de mayor grado del subgrafo)
+
+Sistema base: solucion del solver base sobre esta misma extraccion (solution.json, 104 relaciones)
+
+Guardado en: N:\Seminario\6 Mi sistema\datos\subgrafo.json
+ [4/5] Muestreando (4 cadenas, ~12 s)...
+Modelo: 12 lugares, 23 relaciones, epsilon = 0.05
+Geometria: d0_cerca = 0.12, d0_conecta = 0.2, suavidad = 0.03, dureza del cono = 2.0
+Tipado: desactivado, toda entidad es un punto
+Ancla : Comarca fijado en (0,5, 0,5) para quitar la invariancia a traslaciones
+Presupuesto declarado: 4 cadenas x 20000 muestras, descarte 8000, semillas [1, 2, 3, 4]
+
+  cadena semilla 1: aceptacion 37%, log densidad media -14.74
+  cadena semilla 2: aceptacion 37%, log densidad media -14.79
+  cadena semilla 3: aceptacion 37%, log densidad media -14.93
+  cadena semilla 4: aceptacion 37%, log densidad media -15.02
+
+Convergencia (Gelman-Rubin), peor coordenada: R = 1.0021
+  R por debajo de 1,05 indica que las cadenas mezclaron bien.
+Tamano efectivo de muestra, minimo: 1734 de 80000
+
+Muestras guardadas en salida/muestras.npz  (80000 configuraciones)
+Tiempo total: 37.0 s
+ [5/5] Mapas de calor y metricas...
+Escala del ajuste de semejanza: 1.4874
+├üreas de la regi├│n cre├¡ble al 80 %, por lugar:
+  Comarca          0.0481  (posici├│n oficial conocida)
+  Hobbiton         0.1075  (posici├│n oficial conocida)
+  Bree             0.1150  (posici├│n oficial conocida)
+  Bols├│n Cerrado   0.1338
+  Delagua          0.1625
+  Rivendel         0.1881  (posici├│n oficial conocida)
+  El Drag├│n Verde  0.2388
+  Eriador          0.3838
+  Fornost          0.4625  (posici├│n oficial conocida)
+  Norburgo         0.6600
+  Los Gamos        0.7131
+  Bosque Negro     0.7575
+
+Media: 0.3309
+
+Figuras en salida/mapas_calor.png y salida/contraste.png
+==================================================================
+  Comparacion cabeza a cabeza
+  Extraccion: map_relations_j_r_r_tolkien_la_comunidad_del_anillo_i_todo.json
+==================================================================
+  12 lugares, 23 relaciones, 5 con posicion oficial
+
+  ECSR del modelo        : 71.63 %  (desviacion 9.57)
+  CSR de la config. MAP  : 95.65 %
+  CSR de la media post.  : 95.65 %
+
+  El ECSR promedia sobre toda la posterior, incluida su cola, asi
+  que por construccion queda por debajo del CSR de un punto unico.
+  La comparacion pareja contra el sistema base es la del MAP.
+
+  Sobre los 5 lugares con posicion del sistema base
+  y sus 9 relaciones, en el marco oficial:
+  Origen de esas coordenadas: solucion del solver base sobre esta misma extraccion (solution.json, 104 relaciones)
+
+    sistema base (Z3, 120 s) : 88.89 %
+    modelo, configuracion MAP: 77.78 %
+    el propio grafo oficial  : 77.78 %
+
+  La ultima fila es el techo real: es lo que saca el mapa verdadero
+  de la Tierra Media contra estas mismas restricciones. Lo que le
+  falte para 100 % no lo puede arreglar ningun solver, porque es
+  error de extraccion.
+
+  Escala aplicada por la regla comun: base x0.235, modelo x1.648, oficial x1.000
+
+  Sensibilidad del CSR al umbral de distancia:
+     d0_cerca  d0_conecta     base   modelo  oficial   ganador
+         0.08        0.20    77.8%    66.7%    77.8%   sistema base
+         0.12        0.20    88.9%    77.8%    77.8%   sistema base
+         0.12        0.13    66.7%    77.8%    66.7%   modelo
+         0.15        0.20    88.9%    88.9%    88.9%   empate
+         0.20        0.25    88.9%    88.9%    88.9%   empate
+
+    El ganador CAMBIA con el umbral. Con solo 9 relaciones cada una vale 11.1 puntos, asi que esta comparacion
+    no distingue los dos sistemas. No se debe reportar como
+    ventaja de ninguno de los dos. La conclusion que si
+    aguanta es la de similitud posicional, mas abajo, que no
+    depende de ningun umbral.
+
+  Probabilidad posterior de satisfaccion, por relacion:
+    39.6%   Rivendel CERCA_DE Comarca
+    43.6%   Eriador CERCA_DE Bosque Negro
+    48.6%   Bosque Negro ESTE_DE Comarca
+    58.4%   Fornost CONECTA Norburgo
+    59.3%   El Drag├│n Verde CERCA_DE Delagua
+    59.9%   Bosque Negro OESTE_DE Rivendel
+    60.7%   Fornost CONECTA Comarca
+    60.7%   Comarca CERCA_DE Bree
+    66.6%   Delagua CERCA_DE Hobbiton
+    68.5%   Eriador CONECTA Comarca
+    69.7%   Los Gamos ESTE_DE Comarca
+    70.5%   Norburgo NORTE_DE Comarca
+    72.9%   Bols├│n Cerrado CERCA_DE Comarca
+    75.5%   Bols├│n Cerrado CERCA_DE Hobbiton
+    77.1%   Bree ESTE_DE Comarca
+    80.8%   Hobbiton CERCA_DE Comarca
+    83.4%   Bree CONECTA Rivendel
+    83.5%   El Drag├│n Verde CONECTA Comarca
+    84.8%   Rivendel ESTE_DE Comarca
+    92.8%   Bree CONECTA Comarca
+    93.2%   Delagua CONECTA Comarca
+    98.0%   Bols├│n Cerrado CONECTA Hobbiton
+    99.3%   Hobbiton CONECTA Comarca
+
+  Nitidez (area creible 80 % media): 0.3309
+  Correlacion entre numero de relaciones y area: r = -0.515
+    Negativa es lo esperado: cuanto mas dice el texto de un lugar,
+    mas angosta es la creencia sobre donde esta.
+
+  Calibracion sobre 5 lugares con posicion oficial:
+    nivel 50%  ->  cobertura 100%
+    nivel 60%  ->  cobertura 100%
+    nivel 70%  ->  cobertura 100%
+    nivel 80%  ->  cobertura 100%
+    nivel 90%  ->  cobertura 100%
+    nivel 95%  ->  cobertura 100%
+  Error de calibracion esperado: 0.258
+
+  Similitud posicional contra el grafo oficial, con el mismo
+  ajuste de semejanza aplicado a los dos candidatos:
+    media posterior del modelo : 96.63 %
+    sistema base               : 93.50 %  (5 lugares)
+
+  Barrido del termino de robustez:
+     epsilon     ECSR   nitidez     ECE
+        0.00   82.60%    0.1365   0.258
+        0.01   79.64%    0.1856   0.258
+        0.02   77.70%    0.1836   0.258
+        0.05   72.31%    0.3001   0.258
+        0.10   63.37%    0.3356   0.258
+        0.20   45.74%    0.5660   0.225
+
+    epsilon = 0 es la formulacion sin robustez. Subirlo hace el
+    modelo mas tolerante a contradicciones y menos nitido: es un
+    compromiso, no un parametro libre, y se declara medido.
+
+Resultados en salida/resultados.json y salida/metricas.png
+
+ ====================================================
+  LISTO. Las figuras y los numeros estan en salida\
+ ====================================================
+
+Presione una tecla para continuar . . . 
+===== versiones del entorno ===== 
+3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+Windows-10-10.0.19045-SP0
+AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD
+numpy 2.4.6
+matplotlib 3.11.2
+===== SHA-256 ===== 
+SHA256 hash de salida\resultados.json:
+f68e7d01215a9bf11fa8aef57383378dffe97e26cc37fe9f896551de0368e010
+CertUtil: -hashfile comando completado correctamente.
+FIN 
